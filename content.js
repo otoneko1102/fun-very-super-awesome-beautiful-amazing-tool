@@ -11,8 +11,8 @@
   const doc = parser.parseFromString(html, "text/html");
 
   const results = {};
-
   const anchors = doc.querySelectorAll("a[name]");
+
   anchors.forEach((anchor) => {
     const name = anchor.getAttribute("name");
     const expl = anchor.querySelector("div.expl");
@@ -26,7 +26,6 @@
     const a_html = split[1].trim();
 
     const tmp = document.createElement("div");
-
     tmp.innerHTML = q_html;
     const q = tmp.textContent.trim().replace(/\s+/g, " ");
 
@@ -35,6 +34,8 @@
 
     results[name] = { q, a };
   });
+
+  console.log(results);
 
   const observer = new MutationObserver(() => {
     const q = document.getElementById("problem");
@@ -76,15 +77,17 @@ function getAns(q, results) {
         const text = spans[1].textContent.trim();
         if (text === result.a && !clicked) {
           spans[0].click();
-          spans[0].style.backgroundColor = "lime";
+          spans[0].style.backgroundColor = "green";
           clicked = true;
 
           setTimeout(() => {
-            const submitBtn = document.querySelector('input[type="button"][value="回答提出"]');
+            const submitBtn = document.querySelector(
+              'input[type="button"][value="回答提出"]'
+            );
             if (submitBtn) submitBtn.click();
           }, 300);
         }
       }
     });
-  }, 400);
+  }, 300);
 }
