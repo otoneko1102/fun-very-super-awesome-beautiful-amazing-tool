@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "情報表現入門チェックテスト絶対合格するマン",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "研究目的です。本番で使用することを想定していません。このツールを使用して生じた損害の責任は負いかねます。",
   "permissions": [
     "scripting"
