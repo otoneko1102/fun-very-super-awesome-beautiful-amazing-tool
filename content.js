@@ -33,17 +33,17 @@
     tmp.innerHTML = a_html;
     const a = tmp.textContent.trim().replace(/^正解:\s*/, "");
 
-    results[`${name}`] = { q, a };
+    results[name] = { q, a };
   });
 
-  console.log(results);
-
-  setInterval(() => {
+  const observer = new MutationObserver(() => {
     const q = document.getElementById("problem");
-    if (q?.innerHTML && !q.innerHTML.includes("＊答えは")) {
+    if (q && !q.innerHTML.includes("＊答えは")) {
       getAns(q, results);
     }
-  }, 200);
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
 })();
 
 function getAns(q, results) {
@@ -58,7 +58,7 @@ function getAns(q, results) {
     if (!result) return;
 
     console.log("問題番号: " + number);
-    console.log(result);
+    console.log("正解: " + result.a);
 
     q.style.fontSize = "14px";
     q.innerHTML = `
@@ -68,14 +68,23 @@ function getAns(q, results) {
       ＊答えは 「${result.a}」 です。
     `;
 
+    let clicked = false;
+
     document.querySelectorAll("div.choice").forEach((choiceDiv) => {
       const spans = choiceDiv.querySelectorAll("span.choice");
       if (spans.length >= 2) {
         const text = spans[1].textContent.trim();
-        if (text === result.a) {
-          spans[0].style.backgroundColor = "green";
+        if (text === result.a && !clicked) {
+          spans[0].click();
+          spans[0].style.backgroundColor = "lime";
+          clicked = true;
+
+          setTimeout(() => {
+            const submitBtn = document.querySelector('input[type="button"][value="回答提出"]');
+            if (submitBtn) submitBtn.click();
+          }, 300);
         }
       }
     });
-  }, 100);
+  }, 400);
 }
