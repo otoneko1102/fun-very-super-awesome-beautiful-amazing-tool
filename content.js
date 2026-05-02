@@ -2,8 +2,7 @@
   if (
     location.href !== "https://takegawalab.sakura.ne.jp/pq/learning.html" &&
     location.href !== "https://takegawalab.sakura.ne.jp/pq/practice.html"
-  )
-    return;
+  ) return;
 
   const res = await fetch("https://takegawalab.sakura.ne.jp/pq/prob/____.html");
   const html = await res.text();
@@ -40,7 +39,9 @@
   const observer = new MutationObserver(() => {
     const q = document.getElementById("problem");
     if (q && !q.innerHTML.includes("＊答えは")) {
-      getAns(q, results);
+      setTimeout(() => {
+        getAns(q, results);
+      }, 1000);
     }
   });
 
@@ -89,5 +90,5 @@ function getAns(q, results) {
         }
       }
     });
-  }, 300);
+  }, 500);
 }
