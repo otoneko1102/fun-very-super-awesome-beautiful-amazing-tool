@@ -1,0 +1,4 @@
+data/ export-ignore
+.prettierrc export-ignore
+package.json export-ignore
+pnpm-lock.yaml export-ignore

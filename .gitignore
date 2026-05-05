@@ -1,8 +1,8 @@
+# secrets
+.private/
+
 # modules
 node_modules/
 
 # mock
 data/pages/
-
-# secrets
-.private/

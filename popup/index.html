@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>設定</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>情報表現入門チェックテスト絶対合格するマン</h2>
+
+    <!-- 有効/無効トグル -->
+    <div class="toggle-row">
+      <span class="label">拡張機能を有効化</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <hr />
+
+    <!-- カスタムCSS -->
+    <section class="css-section">
+      <div class="section-header">
+        <span class="section-title">カスタム CSS</span>
+      </div>
+      <div id="slot-list"></div>
+
+      <!-- 編集パネル -->
+      <div id="editor-panel" class="hidden">
+        <div class="editor-header">
+          <span id="editor-slot-label"></span>
+          <div class="editor-actions">
+            <label class="import-btn" title="CSSファイルをインポート">
+              📂
+              <input
+                type="file"
+                id="import-file"
+                accept=".css"
+                class="hidden"
+              />
+            </label>
+          </div>
+        </div>
+        <textarea id="css-input" placeholder="ここにCSSを入力..."></textarea>
+        <div class="editor-footer">
+          <button id="btn-save">保存して適用</button>
+          <button id="btn-cancel" class="secondary">キャンセル</button>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <!-- プリセット -->
+    <section class="css-section">
+      <div class="section-header">
+        <span class="section-title">プリセット</span>
+      </div>
+      <div id="preset-list"></div>
+    </section>
+
+    <script src="../shared/presets.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
