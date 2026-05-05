@@ -1,8 +1,65 @@
+const CSS_STYLE_ID = "ext-custom-css";
+
+function addImportant(css) {
+  return css
+    .replace(/!important/gi, "")
+    .replace(/\s*;/g, " !important;");
+}
+
+async function applyCustomCSS() {
+  const { cssSlots, cssPresets } = await chrome.storage.local.get([
+    "cssSlots",
+    "cssPresets",
+  ]);
+
+  const presetIndex =
+    typeof cssPresets === "number"
+      ? cssPresets
+      : Array.isArray(cssPresets)
+        ? cssPresets.findIndex(Boolean)
+        : -1;
+  const presetCss =
+    presetIndex >= 0 && presetIndex < PRESETS.length
+      ? PRESETS[presetIndex].css
+      : "";
+
+  const slots = Array.isArray(cssSlots) ? cssSlots : [];
+  const slotCss = slots
+    .filter((s) => s && s.active && s.css)
+    .map((s) => addImportant(s.css))
+    .join("\n");
+
+  const combined = [presetCss, slotCss].filter(Boolean).join("\n");
+
+  let el = document.getElementById(CSS_STYLE_ID);
+  if (!el) {
+    el = document.createElement("style");
+    el.id = CSS_STYLE_ID;
+    (document.head ?? document.documentElement).appendChild(el);
+  }
+  el.textContent = combined;
+}
+
+new MutationObserver(() => {
+  if (!document.getElementById(CSS_STYLE_ID)) applyCustomCSS();
+}).observe(document.head ?? document.documentElement, { childList: true });
+
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg.type === "CSS_UPDATE") applyCustomCSS();
+});
+
+applyCustomCSS();
+
+
 (async () => {
+  const { enabled } = await chrome.storage.local.get("enabled");
+  if (enabled === false) return;
+
   if (
     location.href !== "https://takegawalab.sakura.ne.jp/pq/learning.html" &&
     location.href !== "https://takegawalab.sakura.ne.jp/pq/practice.html"
-  ) return;
+  )
+    return;
 
   const res = await fetch("https://takegawalab.sakura.ne.jp/pq/prob/____.html");
   const html = await res.text();
@@ -83,7 +140,7 @@ function getAns(q, results) {
 
           setTimeout(() => {
             const submitBtn = document.querySelector(
-              'input[type="button"][value="回答提出"]'
+              'input[type="button"][value="回答提出"]',
             );
             if (submitBtn) submitBtn.click();
           }, 300);

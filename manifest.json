@@ -1,17 +1,23 @@
 {
   "manifest_version": 3,
   "name": "情報表現入門チェックテスト絶対合格するマン",
-  "version": "2.0.2",
+  "version": "3.0.0",
   "description": "研究目的です。実際に使用することを想定/推奨していません。このツールを使用して生じた損害の責任は負いかねます。",
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "設定"
+  },
   "permissions": [
-    "scripting"
+    "scripting",
+    "storage",
+    "tabs"
   ],
   "content_scripts": [
     {
       "matches": [
         "https://takegawalab.sakura.ne.jp/pq/*"
       ],
-      "js": ["content.js"],
+      "js": ["shared/presets.js", "content.js"],
       "run_at": "document_idle"
     }
   ],
