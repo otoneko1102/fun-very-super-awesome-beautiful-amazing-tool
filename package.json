@@ -1,0 +1,14 @@
+{
+  "name": "fun-very-super-awesome-beautiful-amazing-tool",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write ./popup/** ./shared/** content.js"
+  },
+  "keywords": [],
+  "author": "otoneko.",
+  "license": "CUSTOM",
+  "devDependencies": {
+    "prettier": "latest"
+  }
+}
